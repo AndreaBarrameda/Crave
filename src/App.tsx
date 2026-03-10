@@ -15,6 +15,8 @@ import { DetailScreen } from './screens/DetailScreen'
 import { OnboardingScreen } from './screens/OnboardingScreen'
 import { FeedScreen } from './screens/FeedScreen'
 import { ProfileScreen } from './screens/ProfileScreen'
+import { PerfectMatchScreen } from './screens/PerfectMatchScreen'
+import { SocialDiningScreen } from './screens/SocialDiningScreen'
 import { BottomNav } from './components/BottomNav'
 import { ChatBot } from './components/ChatBot'
 
@@ -39,7 +41,7 @@ export function App() {
     }
   }, [])
 
-  const showBottomNav = !['welcome', 'auth', 'onboarding', 'profile-setup', 'location', 'allergies', 'craving', 'mood-setup', 'ai-chat', 'ai-suggestions', 'detail'].includes(state.screen)
+  const showBottomNav = !['welcome', 'auth', 'onboarding', 'profile-setup', 'location', 'allergies', 'craving', 'mood-setup', 'ai-chat', 'ai-suggestions', 'detail', 'perfect-match', 'social-dining'].includes(state.screen)
 
   return (
     <div className="w-screen h-screen bg-cream dark:bg-gray-900 overflow-hidden">
@@ -59,6 +61,8 @@ export function App() {
         {state.screen === 'detail' && <DetailScreen key="detail" />}
         {state.screen === 'feed' && <FeedScreen key="feed" />}
         {state.screen === 'profile' && <ProfileScreen key="profile" />}
+        {state.screen === 'perfect-match' && <PerfectMatchScreen key="perfect-match" />}
+        {state.screen === 'social-dining' && <SocialDiningScreen key="social-dining" />}
       </AnimatePresence>
       {showBottomNav && <BottomNav />}
       {showBottomNav && <ChatBot />}

@@ -17,16 +17,10 @@ export function MoodSetup() {
   const [loading, setLoading] = useState(false)
 
   useEffect(() => {
-    // Request geolocation if available
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
-        () => {
-          // We have geolocation but will still use location name for now
-          // In production, reverse geocode the coordinates
-        },
-        () => {
-          // Geolocation denied, use default location
-        }
+        () => {},
+        () => {}
       )
     }
   }, [])
@@ -36,7 +30,6 @@ export function MoodSetup() {
       setDirection(1)
       setStep((s) => s + 1)
     } else {
-      // Fetch restaurants for the location
       setLoading(true)
       try {
         const coords = await getLocationCoordinates(prefs.location || 'Cebu')
@@ -56,11 +49,9 @@ export function MoodSetup() {
         dispatch({ type: 'SET_PREFS', payload: finalPrefs })
       } catch (error) {
         console.error('Error fetching restaurants:', error)
-        // Dispatch mock restaurants so FeedScreen/SwipeScreen still work
         const mockRestaurants = getMockRestaurants(prefs.location || 'Cebu')
         dispatch({ type: 'SET_RESTAURANTS', payload: mockRestaurants })
         dispatch({ type: 'SET_ERROR', payload: 'Using offline restaurant data' })
-        // Proceed with defaults
         dispatch({
           type: 'SET_PREFS',
           payload: {
@@ -105,10 +96,10 @@ export function MoodSetup() {
     <div className="min-h-screen bg-cream dark:bg-gray-900 flex flex-col">
       {/* Header */}
       <div className="px-6 pt-12 pb-4">
-        <div className="flex items-center mb-2">
+        <div className="flex items-center mb-4">
           {step > 1 && (
-            <button onClick={back} className="mr-3 text-gray-400 dark:text-gray-500 hover:text-dark dark:hover:text-gray-300 transition-colors">
-              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <button onClick={back} className="mr-3 text-gray-400 dark:text-gray-500 hover:text-accent transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-accent/10">
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
               </svg>
             </button>
@@ -138,10 +129,10 @@ export function MoodSetup() {
                     <button
                       key={opt.value}
                       onClick={() => setPrefs({ ...prefs, mood: opt.value })}
-                      className={`p-4 rounded-2xl border-2 flex flex-col items-center gap-2 transition-all active:scale-95 ${
+                      className={`p-4 rounded-2xl border-2 flex flex-col items-center gap-2 transition-all duration-150 active:scale-95 ${
                         prefs.mood === opt.value
                           ? 'border-accent bg-accent/10 text-accent'
-                          : 'border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800 text-dark dark:text-gray-100'
+                          : 'glass-sm dark:bg-gray-800/60 dark:border-gray-700/50 text-dark dark:text-gray-100 hover:border-accent/40'
                       }`}
                     >
                       <span className="text-3xl">{opt.emoji}</span>
@@ -159,10 +150,10 @@ export function MoodSetup() {
                     <button
                       key={opt.value}
                       onClick={() => setPrefs({ ...prefs, craving: opt.value })}
-                      className={`px-5 py-3 rounded-full border-2 text-sm font-medium transition-all active:scale-95 ${
+                      className={`px-5 py-3 rounded-full border-2 text-sm font-medium transition-all duration-150 active:scale-95 ${
                         prefs.craving === opt.value
-                          ? 'border-accent bg-accent text-white'
-                          : 'border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-dark dark:text-gray-100'
+                          ? 'border-accent bg-accent text-white shadow-sm shadow-accent/30'
+                          : 'glass-sm dark:bg-gray-800/60 dark:border-gray-700/50 text-dark dark:text-gray-100 hover:border-accent/50'
                       }`}
                     >
                       {opt.label}
@@ -179,10 +170,10 @@ export function MoodSetup() {
                     <button
                       key={opt.value}
                       onClick={() => setPrefs({ ...prefs, cuisine: opt.value })}
-                      className={`p-4 rounded-2xl border-2 text-left transition-all active:scale-95 ${
+                      className={`p-4 rounded-2xl border-2 text-left transition-all duration-150 active:scale-95 ${
                         prefs.cuisine === opt.value
                           ? 'border-accent bg-accent/10 text-accent font-semibold'
-                          : 'border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800 text-dark dark:text-gray-100'
+                          : 'glass-sm dark:bg-gray-800/60 dark:border-gray-700/50 text-dark dark:text-gray-100 hover:border-accent/40'
                       }`}
                     >
                       <span className="text-sm font-medium">{opt.label}</span>
@@ -199,10 +190,10 @@ export function MoodSetup() {
                     <button
                       key={opt.value}
                       onClick={() => setPrefs({ ...prefs, groupSize: opt.value })}
-                      className={`p-4 rounded-2xl border-2 flex items-center gap-4 transition-all active:scale-95 ${
+                      className={`p-4 rounded-2xl border-2 flex items-center gap-4 transition-all duration-150 active:scale-95 ${
                         prefs.groupSize === opt.value
                           ? 'border-accent bg-accent/10'
-                          : 'border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800'
+                          : 'glass-sm dark:bg-gray-800/60 dark:border-gray-700/50'
                       }`}
                     >
                       <span className="text-3xl">{opt.emoji}</span>
@@ -223,17 +214,17 @@ export function MoodSetup() {
                     value={prefs.location || ''}
                     onChange={(e) => setPrefs({ ...prefs, location: e.target.value })}
                     placeholder="Enter city (e.g., Cebu, Manila)"
-                    className="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl text-dark dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 bg-white dark:bg-gray-800 focus:outline-none focus:border-accent transition-colors"
+                    className="w-full px-4 py-3 glass dark:bg-gray-800/60 dark:border-gray-600/50 rounded-xl text-dark dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-accent/50 transition-colors"
                   />
                   <div className="grid grid-cols-2 gap-2 pt-2">
                     {['Cebu', 'Manila', 'Makati', 'Davao'].map((city) => (
                       <button
                         key={city}
                         onClick={() => setPrefs({ ...prefs, location: city })}
-                        className={`p-3 rounded-xl border-2 text-sm font-medium transition-all ${
+                        className={`p-3 rounded-full border-2 text-sm font-medium transition-all duration-150 active:scale-95 ${
                           prefs.location === city
-                            ? 'border-accent bg-accent text-white'
-                            : 'border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-dark dark:text-gray-100'
+                            ? 'border-accent bg-accent text-white shadow-accent-glow'
+                            : 'glass-sm dark:bg-gray-800/60 dark:border-gray-700/50 text-dark dark:text-gray-100 hover:border-accent/50'
                         }`}
                       >
                         📍 {city}
@@ -252,13 +243,13 @@ export function MoodSetup() {
         <button
           onClick={next}
           disabled={!canProceed() || loading}
-          className={`w-full py-4 rounded-full text-base font-semibold transition-all ${
+          className={`w-full py-4 rounded-full text-base font-semibold transition-all duration-150 ${
             canProceed() && !loading
-              ? 'bg-accent text-white active:scale-95 shadow-lg shadow-accent/30'
+              ? 'bg-accent text-white active:scale-95 shadow-accent-glow hover:shadow-accent-glow-lg'
               : 'bg-gray-100 dark:bg-gray-700 text-gray-300 dark:text-gray-500 cursor-not-allowed'
           }`}
         >
-          {loading ? 'Loading restaurants...' : step === TOTAL_STEPS ? "🚀 Find Restaurants!" : 'Next'}
+          {loading ? 'Loading restaurants...' : step === TOTAL_STEPS ? '🚀 Find Restaurants!' : 'Next'}
         </button>
       </div>
     </div>
@@ -268,7 +259,7 @@ export function MoodSetup() {
 function Step({ title, subtitle, children }: { title: string; subtitle: string; children: React.ReactNode }) {
   return (
     <div className="pt-6">
-      <h2 className="text-2xl font-bold text-dark dark:text-gray-100 mb-1">{title}</h2>
+      <h2 className="text-2xl font-bold tracking-tight text-dark dark:text-gray-100 mb-1">{title}</h2>
       <p className="text-sm text-gray-400 dark:text-gray-500 mb-6">{subtitle}</p>
       {children}
     </div>

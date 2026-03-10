@@ -11,7 +11,6 @@ export function ProfileSetupScreen() {
 
   const handleContinue = () => {
     if (!name.trim()) return
-
     dispatch({ type: 'SET_PROFILE', payload: { name: name.trim(), avatarEmoji: selectedEmoji } })
     dispatch({ type: 'SET_SCREEN', payload: 'location' })
   }
@@ -26,8 +25,8 @@ export function ProfileSetupScreen() {
       <div className="px-6 py-6 flex flex-col flex-1 overflow-y-auto pb-24">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-dark dark:text-gray-100">Welcome to Crave</h1>
-          <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">Choose your name and avatar</p>
+          <h1 className="text-3xl font-bold tracking-tight text-dark dark:text-gray-100">Welcome to Crave</h1>
+          <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">Choose your name and avatar</p>
         </div>
 
         {/* Name Input */}
@@ -38,7 +37,7 @@ export function ProfileSetupScreen() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Enter your name"
-            className="w-full px-4 py-4 bg-white dark:bg-gray-800 border-2 border-gray-200 dark:border-gray-600 rounded-xl text-base focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent dark:text-gray-100"
+            className="w-full px-4 py-4 glass-sm dark:bg-gray-800/60 dark:border-gray-600/50 rounded-xl text-base focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-transparent dark:text-gray-100"
           />
         </div>
 
@@ -52,7 +51,9 @@ export function ProfileSetupScreen() {
             animate={{ scale: 1 }}
             className="flex justify-center mb-6"
           >
-            <div className="text-6xl">{selectedEmoji}</div>
+            <div className="w-24 h-24 glass rounded-full flex items-center justify-center">
+              <div className="text-5xl">{selectedEmoji}</div>
+            </div>
           </motion.div>
 
           {/* Emoji Grid */}
@@ -62,10 +63,10 @@ export function ProfileSetupScreen() {
                 key={emoji}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setSelectedEmoji(emoji)}
-                className={`p-3 rounded-xl text-3xl transition-all ${
+                className={`p-3 rounded-xl text-3xl transition-all duration-150 ${
                   selectedEmoji === emoji
-                    ? 'bg-accent/20 ring-2 ring-accent scale-110'
-                    : 'bg-white dark:bg-gray-800 border-2 border-gray-200 dark:border-gray-600 hover:border-accent'
+                    ? 'glass-sm ring-2 ring-accent scale-110 shadow-accent-glow'
+                    : 'bg-white dark:bg-gray-800 border-2 border-gray-200 dark:border-gray-600 hover:border-accent hover:scale-105'
                 }`}
               >
                 {emoji}
@@ -76,11 +77,11 @@ export function ProfileSetupScreen() {
       </div>
 
       {/* Action Button */}
-      <div className="fixed bottom-0 left-0 right-0 bg-white dark:bg-gray-800 border-t border-gray-100 dark:border-gray-700 px-6 py-4 safe-area-pb">
+      <div className="fixed bottom-0 left-0 right-0 glass dark:bg-gray-900/80 border-t border-white/40 dark:border-gray-700/50 px-6 py-4 safe-area-pb">
         <button
           onClick={handleContinue}
           disabled={!name.trim()}
-          className="w-full py-4 px-4 bg-accent text-white font-semibold rounded-xl active:scale-95 transition-transform disabled:opacity-50"
+          className="w-full py-4 px-4 bg-accent text-white font-semibold rounded-full active:scale-95 transition-all duration-150 shadow-accent-glow disabled:opacity-50 disabled:shadow-none"
         >
           Continue to Location
         </button>

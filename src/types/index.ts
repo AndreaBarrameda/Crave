@@ -115,7 +115,34 @@ export interface AppUser {
   email: string
 }
 
-export type Screen = 'welcome' | 'auth' | 'guest' | 'onboarding' | 'profile-setup' | 'location' | 'allergies' | 'craving' | 'mood-setup' | 'ai-chat' | 'ai-suggestions' | 'swipe' | 'saved' | 'detail' | 'feed' | 'profile' | 'perfect-match'
+export type DiningMode = 'solo' | 'friends' | 'date' | 'business'
+export type OpenToType = 'food-companion' | 'drinking-buddy' | 'travel-buddies' | 'local-friend'
+
+export interface SoloDinerProfile {
+  id: string
+  name: string
+  age: number
+  avatarEmoji: string
+  craving: string
+  restaurantId: string
+  restaurantName: string
+  diningTime: string // "7:30 pm"
+  openTo: OpenToType[]
+  bio?: string
+  timestamp: number
+}
+
+export interface MatchRequest {
+  id: string
+  senderId: string
+  senderName: string
+  receiverId: string
+  dinerProfile: SoloDinerProfile
+  status: 'pending' | 'accepted' | 'rejected'
+  createdAt: number
+}
+
+export type Screen = 'welcome' | 'auth' | 'guest' | 'onboarding' | 'profile-setup' | 'location' | 'allergies' | 'craving' | 'mood-setup' | 'ai-chat' | 'ai-suggestions' | 'swipe' | 'saved' | 'detail' | 'feed' | 'profile' | 'perfect-match' | 'social-dining'
 
 export interface UserProfile {
   name: string
@@ -143,6 +170,14 @@ export interface AppState {
     likedTraits: Record<string, number>
     passedTraits: Record<string, number>
   }
+  // Social dining mode
+  diningMode: DiningMode | null
+  soloDinerProfile: SoloDinerProfile | null
+  availableDiners: SoloDinerProfile[]
+  matchRequests: MatchRequest[]
+  seenDinerIds: Set<string>
+  selectedDiningRestaurantId: string | null
+  selectedDiningTime: string | null
 }
 
 export type AppAction =
@@ -167,3 +202,13 @@ export type AppAction =
   | { type: 'UPDATE_LAST_ASSISTANT_MESSAGE'; payload: string }
   | { type: 'TOGGLE_DARK_MODE' }
   | { type: 'RECORD_SWIPE_TRAITS'; payload: { traits: string[]; direction: 'like' | 'pass' } }
+  // Social dining
+  | { type: 'SET_DINING_MODE'; payload: DiningMode }
+  | { type: 'SET_SOLO_DINER_PROFILE'; payload: SoloDinerProfile }
+  | { type: 'SET_AVAILABLE_DINERS'; payload: SoloDinerProfile[] }
+  | { type: 'SEND_MATCH_REQUEST'; payload: { dinerId: string; profile: SoloDinerProfile } }
+  | { type: 'APPROVE_MATCH'; payload: string } // matchRequestId
+  | { type: 'REJECT_MATCH'; payload: string } // matchRequestId
+  | { type: 'MARK_DINER_SEEN'; payload: string } // dinerId
+  | { type: 'SET_DINING_RESTAURANT'; payload: string } // restaurantId
+  | { type: 'SET_DINING_TIME'; payload: string } // time string

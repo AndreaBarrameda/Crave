@@ -39,7 +39,7 @@ export function ProfileScreen() {
       className="w-screen h-screen overflow-y-auto pb-20 bg-cream"
     >
       {/* Header */}
-      <div className="sticky top-0 z-10 bg-cream dark:bg-gray-900 border-b border-gray-100 dark:border-gray-700 px-6 py-4 flex items-center justify-between">
+      <div className="sticky top-0 z-10 glass-strong dark:bg-gray-900/85 border-b border-white/40 dark:border-gray-700/50 px-6 py-4 flex items-center justify-between">
         <button
           onClick={() => dispatch({ type: 'SET_SCREEN', payload: 'feed' })}
           className="text-xl text-gray-600 dark:text-gray-400 hover:text-dark dark:hover:text-gray-200 transition-colors"
@@ -57,7 +57,7 @@ export function ProfileScreen() {
 
       <div className="px-6 space-y-6 py-6">
         {/* Avatar Editor */}
-        <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-100 dark:border-gray-700 space-y-4">
+        <div className="glass rounded-3xl p-6 space-y-4">
           <div className="flex flex-col items-center gap-4">
             {/* Avatar Display */}
             <button
@@ -72,7 +72,7 @@ export function ProfileScreen() {
                   type="text"
                   value={tempName}
                   onChange={(e) => setTempName(e.target.value)}
-                  className="border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 w-full text-center font-semibold text-dark dark:text-gray-100 dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-accent"
+                  className="glass-sm rounded-lg px-3 py-2 w-full text-center font-semibold text-dark dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-accent/50"
                 />
               ) : (
                 <h2 className="text-xl font-semibold text-dark">{state.profile.name}</h2>
@@ -106,7 +106,7 @@ export function ProfileScreen() {
           {isEditing && (
             <button
               onClick={saveProfile}
-              className="w-full py-2 bg-accent text-white rounded-lg font-semibold hover:bg-accent/90 transition-colors"
+              className="w-full py-2 bg-accent text-white rounded-full font-semibold hover:bg-accent/90 transition-colors shadow-accent-glow"
             >
               Save
             </button>
@@ -124,34 +124,34 @@ export function ProfileScreen() {
 
         {/* Stats Summary */}
         <div className="grid grid-cols-3 gap-3">
-          <div className="bg-white dark:bg-gray-800 rounded-xl p-4 text-center border border-gray-100 dark:border-gray-700">
+          <div className="glass-sm rounded-2xl p-4 text-center">
             <div className="text-2xl font-bold text-accent">{state.likedIds.size}</div>
             <div className="text-xs text-gray-600 dark:text-gray-400 mt-1">Saved</div>
           </div>
-          <div className="bg-white dark:bg-gray-800 rounded-xl p-4 text-center border border-gray-100 dark:border-gray-700">
+          <div className="glass-sm rounded-2xl p-4 text-center">
             <div className="text-2xl font-bold text-accent">{state.reviews.length}</div>
             <div className="text-xs text-gray-600 dark:text-gray-400 mt-1">Reviews</div>
           </div>
-          <div className="bg-white dark:bg-gray-800 rounded-xl p-4 text-center border border-gray-100 dark:border-gray-700">
+          <div className="glass-sm rounded-2xl p-4 text-center">
             <div className="text-2xl font-bold text-accent">{state.seenIds.size}</div>
             <div className="text-xs text-gray-600 dark:text-gray-400 mt-1">Explored</div>
           </div>
         </div>
 
         {/* Tabs */}
-        <div className="flex gap-2 bg-white dark:bg-gray-800 rounded-lg p-1 border border-gray-100 dark:border-gray-700">
+        <div className="flex gap-2 glass-sm rounded-2xl p-1.5">
           <button
             onClick={() => setActiveTab('diary')}
-            className={`flex-1 py-2 px-4 rounded-lg font-semibold transition-colors text-sm ${
-              activeTab === 'diary' ? 'bg-accent text-white' : 'text-gray-600 dark:text-gray-400'
+            className={`flex-1 py-2 px-4 rounded-xl font-semibold transition-all duration-150 text-sm ${
+              activeTab === 'diary' ? 'bg-accent text-white shadow-accent-glow' : 'text-gray-600 dark:text-gray-400'
             }`}
           >
             📔 Food Diary
           </button>
           <button
             onClick={() => setActiveTab('social')}
-            className={`flex-1 py-2 px-4 rounded-lg font-semibold transition-colors text-sm ${
-              activeTab === 'social' ? 'bg-accent text-white' : 'text-gray-600 dark:text-gray-400'
+            className={`flex-1 py-2 px-4 rounded-xl font-semibold transition-all duration-150 text-sm ${
+              activeTab === 'social' ? 'bg-accent text-white shadow-accent-glow' : 'text-gray-600 dark:text-gray-400'
             }`}
           >
             👥 Social
@@ -165,10 +165,10 @@ export function ProfileScreen() {
               <div>
                 <h3 className="font-semibold text-dark dark:text-gray-100 mb-3">Your Saved Foods</h3>
                 <div className="grid grid-cols-2 gap-3">
-                  {Array.from(state.likedIds).map((foodId, idx) => (
+                  {Array.from(state.likedIds).map((_foodId, idx) => (
                     <div
                       key={idx}
-                      className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-100 dark:border-gray-700 text-center"
+                      className="glass-sm rounded-xl p-4 text-center"
                     >
                       <div className="text-3xl mb-2">❤️</div>
                       <p className="text-xs font-semibold text-dark dark:text-gray-100">Saved Food</p>
@@ -180,7 +180,7 @@ export function ProfileScreen() {
                 </div>
               </div>
             ) : (
-              <div className="bg-white dark:bg-gray-800 rounded-lg p-8 border border-gray-100 dark:border-gray-700 text-center">
+              <div className="glass-sm rounded-2xl p-8 text-center">
                 <p className="text-gray-500 dark:text-gray-400 text-sm">No saved foods yet</p>
                 <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">Start swiping and save!</p>
               </div>
@@ -195,15 +195,15 @@ export function ProfileScreen() {
             <div>
               <h3 className="font-semibold text-dark dark:text-gray-100 mb-3">Friends Activity</h3>
               <div className="space-y-2">
-                <div className="bg-white dark:bg-gray-800 rounded-lg p-3 border border-gray-100 dark:border-gray-700">
+                <div className="glass-sm rounded-xl p-3">
                   <p className="text-sm text-dark dark:text-gray-100">👋 Alex loved Ramen</p>
                   <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">2 hours ago</p>
                 </div>
-                <div className="bg-white dark:bg-gray-800 rounded-lg p-3 border border-gray-100 dark:border-gray-700">
+                <div className="glass-sm rounded-xl p-3">
                   <p className="text-sm text-dark dark:text-gray-100">⭐ Jordan reviewed Thai Pad</p>
                   <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">4 hours ago</p>
                 </div>
-                <div className="bg-white dark:bg-gray-800 rounded-lg p-3 border border-gray-100 dark:border-gray-700">
+                <div className="glass-sm rounded-xl p-3">
                   <p className="text-sm text-dark dark:text-gray-100">🔖 Sam saved Tiramisu</p>
                   <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">1 day ago</p>
                 </div>
@@ -213,7 +213,7 @@ export function ProfileScreen() {
             {/* Trending Foods */}
             <div>
               <h3 className="font-semibold text-dark dark:text-gray-100 mb-3">Trending This Week</h3>
-              <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-100 dark:border-gray-700 divide-y dark:divide-gray-700">
+              <div className="glass-sm rounded-xl divide-y divide-white/30 dark:divide-gray-700/50">
                 <div className="p-3 flex items-center justify-between">
                   <div>
                     <p className="text-sm font-medium text-dark dark:text-gray-100">🍣 Sushi</p>
@@ -245,7 +245,7 @@ export function ProfileScreen() {
                 {['Jordan', 'Casey', 'Taylor'].map((name) => (
                   <div
                     key={name}
-                    className="bg-white dark:bg-gray-800 rounded-lg p-3 border border-gray-100 dark:border-gray-700 flex items-center justify-between"
+                    className="glass-sm rounded-xl p-3 flex items-center justify-between"
                   >
                     <span className="text-sm font-medium text-dark dark:text-gray-100">{name}</span>
                     <button className="text-xs bg-accent text-white px-3 py-1 rounded-full">
@@ -264,7 +264,7 @@ export function ProfileScreen() {
             <h3 className="font-semibold text-dark dark:text-gray-100">Reviews</h3>
             <div className="space-y-3">
               {state.reviews.slice(0, 3).map((review) => (
-                <div key={review.id} className="bg-white dark:bg-gray-800 rounded-lg p-3 border border-gray-100 dark:border-gray-700">
+                <div key={review.id} className="glass-sm rounded-xl p-3">
                   <StarRating value={review.rating} readonly size="sm" />
                   <p className="text-xs text-gray-600 dark:text-gray-400 mt-2">{review.text}</p>
                 </div>
@@ -279,7 +279,7 @@ export function ProfileScreen() {
 
           <button
             onClick={() => setShowResetConfirm(true)}
-            className="w-full py-3 px-4 border-2 border-red-500 text-red-600 rounded-lg font-semibold hover:bg-red-50 transition-colors"
+            className="w-full py-3 px-4 border-2 border-red-400/70 text-red-600 rounded-full font-semibold hover:bg-red-50 dark:hover:bg-red-950/20 transition-colors"
           >
             Reset Everything
           </button>
@@ -306,7 +306,7 @@ export function ProfileScreen() {
 
           <button
             onClick={replayOnboarding}
-            className="w-full py-3 px-4 border border-gray-300 dark:border-gray-600 text-dark dark:text-gray-100 rounded-lg font-semibold hover:bg-gray-100 dark:hover:bg-gray-700"
+            className="w-full py-3 px-4 glass-sm text-dark dark:text-gray-100 rounded-full font-semibold hover:opacity-80 transition-opacity"
           >
             Replay Onboarding
           </button>

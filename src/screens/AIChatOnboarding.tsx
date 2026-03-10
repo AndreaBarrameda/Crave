@@ -9,7 +9,6 @@ export function PreferenceScreen() {
   const [cravingText, setCravingText] = useState('')
   const [isLoading, setIsLoading] = useState(false)
 
-  // Get location from temporary storage or use default
   const currentLocation = localStorage.getItem('tm_temp_location') || state.prefs?.location || 'Cebu'
 
   const handleFindFood = async () => {
@@ -18,16 +17,10 @@ export function PreferenceScreen() {
     setIsLoading(true)
 
     try {
-      // Parse craving text using AI to create accurate flavor vector
       const flavorVector = await parseFlavorFromText(cravingText, currentLocation)
-
-      // Fetch restaurants from selected location with cuisine keyword
       const allRestaurants = await fetchRestaurantsByLocation(currentLocation, cravingText)
-
-      // Score restaurants by AI-parsed flavor match + cuisine detection
       const scoredRestaurants = scoreRestaurantsByFlavor(allRestaurants, flavorVector, cravingText)
 
-      // Set state for infinite loop
       dispatch({ type: 'SET_FLAVOR_VECTOR', payload: flavorVector })
       dispatch({ type: 'SET_RESTAURANTS', payload: scoredRestaurants })
       dispatch({
@@ -41,12 +34,9 @@ export function PreferenceScreen() {
           flavorVector,
         },
       })
-      // Clean up temporary location
       localStorage.removeItem('tm_temp_location')
-      // SET_PREFS automatically transitions to 'ai-suggestions' screen
     } catch (error) {
       console.error('Error:', error)
-      // Fallback
       const allRestaurants = await fetchRestaurantsByLocation(currentLocation, cravingText)
       const scoredRestaurants = scoreRestaurantsByFlavor(allRestaurants, {
         tastes: ['Salty/Savory'],
@@ -81,8 +71,8 @@ export function PreferenceScreen() {
       <div className="px-6 py-6 flex flex-col flex-1 overflow-y-auto pb-24">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-dark dark:text-gray-100">What are you craving?</h1>
-          <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">
+          <h1 className="text-3xl font-bold tracking-tight text-dark dark:text-gray-100">What are you craving?</h1>
+          <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">
             Searching near <span className="font-semibold text-accent">{currentLocation}</span>
           </p>
         </div>
@@ -93,17 +83,17 @@ export function PreferenceScreen() {
             value={cravingText}
             onChange={(e) => setCravingText(e.target.value)}
             placeholder="e.g., spicy Japanese food, light salad, comfort food..."
-            className="w-full px-4 py-4 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-xl text-base focus:outline-none focus:ring-2 focus:ring-accent resize-none h-40 dark:text-gray-100"
+            className="w-full px-4 py-4 glass dark:bg-gray-800/70 dark:border-gray-600/50 rounded-2xl text-base focus:outline-none focus:ring-2 focus:ring-accent/50 resize-none h-40 dark:text-gray-100"
           />
         </div>
       </div>
 
       {/* Action Button */}
-      <div className="fixed bottom-0 left-0 right-0 bg-white dark:bg-gray-800 border-t border-gray-100 dark:border-gray-700 px-6 py-4 safe-area-pb">
+      <div className="fixed bottom-0 left-0 right-0 glass dark:bg-gray-900/80 border-t border-white/40 dark:border-gray-700/50 px-6 py-4 safe-area-pb">
         <button
           onClick={handleFindFood}
           disabled={!cravingText.trim() || isLoading}
-          className="w-full py-4 px-4 bg-accent text-white font-semibold rounded-xl active:scale-95 transition-transform disabled:opacity-50"
+          className="w-full py-4 px-4 bg-accent text-white font-semibold rounded-full active:scale-95 transition-all duration-150 shadow-accent-glow disabled:opacity-50 disabled:shadow-none"
         >
           {isLoading ? '🔍 Finding matches...' : '✨ Find Restaurants'}
         </button>

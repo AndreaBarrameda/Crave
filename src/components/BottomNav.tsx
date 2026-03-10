@@ -42,6 +42,14 @@ function IconPerfectMatch({ className }: { className?: string }) {
   )
 }
 
+function IconSocialDining({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" stroke="none">
+      <path d="M17 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z" />
+    </svg>
+  )
+}
+
 export function BottomNav() {
   const { state, dispatch } = useApp()
 
@@ -50,6 +58,7 @@ export function BottomNav() {
     { id: 'saved', label: 'Saved', Icon: IconSaved, badge: state.likedIds.size },
     { id: 'feed', label: 'Feed', Icon: IconFeed },
     { id: 'perfect-match', label: 'Perfect', Icon: IconPerfectMatch },
+    { id: 'social-dining', label: 'Dining', Icon: IconSocialDining, badge: state.matchRequests.length },
     { id: 'profile', label: 'Profile', Icon: IconProfile },
   ]
 

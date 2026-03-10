@@ -58,7 +58,7 @@ export function FeedScreen() {
     <button
       key={food.id}
       onClick={() => handleFoodClick(food)}
-      className="flex-shrink-0 w-36 h-52 rounded-xl overflow-hidden bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 hover:shadow-md transition-shadow flex flex-col"
+      className="flex-shrink-0 w-36 h-52 rounded-xl overflow-hidden glass-sm card-lift flex flex-col"
       title={food.matchReasons?.[0] ? `✨ ${food.matchReasons[0]}` : undefined}
     >
       {/* Food Photo */}
@@ -126,7 +126,7 @@ export function FeedScreen() {
   return (
     <div className="w-screen h-screen overflow-y-auto pb-20 bg-cream dark:bg-gray-900">
       {/* Header */}
-      <div className="sticky top-0 z-10 bg-cream dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800 px-6 py-4 flex items-center justify-between">
+      <div className="sticky top-0 z-10 glass-strong dark:bg-gray-900/85 border-b border-white/40 dark:border-gray-700/50 px-6 py-4 flex items-center justify-between">
         <Logo variant="full" size="sm" />
         <div className="flex items-center gap-3">
           {/* Craving Chip or Button */}
@@ -136,7 +136,7 @@ export function FeedScreen() {
                 setCravingInput(state.prefs?.craving ?? '')
                 setShowCravingDrawer(true)
               }}
-              className="text-xs bg-orange-100 text-accent px-3 py-2 rounded-full font-medium truncate max-w-[120px] hover:opacity-80 transition-opacity cursor-pointer"
+              className="text-xs glass-sm bg-orange-50/80 text-accent px-3 py-2 rounded-full font-medium truncate max-w-[120px] hover:opacity-80 transition-opacity cursor-pointer"
             >
               {state.prefs.craving}
             </button>
@@ -146,7 +146,7 @@ export function FeedScreen() {
                 setCravingInput('')
                 setShowCravingDrawer(true)
               }}
-              className="text-xs bg-orange-100 text-accent px-3 py-2 rounded-full font-medium hover:opacity-80 transition-opacity cursor-pointer"
+              className="text-xs glass-sm bg-orange-50/80 text-accent px-3 py-2 rounded-full font-medium hover:opacity-80 transition-opacity cursor-pointer"
             >
               + Craving?
             </button>
@@ -162,11 +162,24 @@ export function FeedScreen() {
       </div>
 
       <div className="px-6 space-y-6 py-6">
+        {/* Perfect Match Entry */}
+        <button
+          onClick={() => dispatch({ type: 'SET_SCREEN', payload: 'perfect-match' })}
+          className="w-full flex items-center gap-3 glass border-rose-200/50 dark:border-rose-800/40 rounded-2xl px-4 py-3 text-left hover:opacity-90 transition-opacity card-lift"
+        >
+          <span className="text-2xl">❤️</span>
+          <div className="flex-1">
+            <p className="font-bold text-sm text-rose-700 dark:text-rose-300">Perfect Match</p>
+            <p className="text-xs text-rose-500 dark:text-rose-400">Find exactly what you're craving</p>
+          </div>
+          <span className="text-rose-400 dark:text-rose-500">→</span>
+        </button>
+
         {/* Hero Card - Featured Food */}
         {heroFood && (
           <button
             onClick={() => handleFoodClick(heroFood)}
-            className="block w-full text-left rounded-2xl overflow-hidden bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 hover:shadow-lg transition-shadow"
+            className="block w-full text-left rounded-2xl overflow-hidden glass-sm card-lift"
           >
             <div className="relative">
               <img
@@ -191,7 +204,7 @@ export function FeedScreen() {
             </div>
 
             {/* Action Card */}
-            <div className="p-4 space-y-3 bg-white dark:bg-gray-800">
+            <div className="p-4 space-y-3 glass-sm rounded-b-2xl">
               <div className="flex items-center gap-2 flex-wrap">
                 {heroFood.isSpicy && (
                   <span className="inline-block bg-red-100 text-red-700 px-3 py-1 rounded-full text-xs font-medium">
@@ -219,7 +232,7 @@ export function FeedScreen() {
                   e.stopPropagation()
                   handleFoodClick(heroFood)
                 }}
-                className="w-full py-3 bg-accent text-white font-semibold rounded-lg active:scale-95 transition-transform text-sm"
+                className="w-full py-3 bg-accent text-white font-semibold rounded-full active:scale-95 transition-all duration-150 shadow-accent-glow text-sm"
               >
                 View at Restaurant
               </button>
@@ -284,7 +297,7 @@ export function FeedScreen() {
               animate={{ y: 0 }}
               exit={{ y: '100%' }}
               transition={{ type: 'spring', damping: 20, stiffness: 300 }}
-              className="fixed bottom-0 left-0 right-0 bg-white dark:bg-gray-800 rounded-t-2xl p-6 z-50 max-h-[80vh] overflow-y-auto"
+              className="fixed bottom-0 left-0 right-0 glass-strong rounded-t-3xl p-6 z-50 max-h-[80vh] overflow-y-auto"
             >
               <div className="space-y-4">
                 {/* Header */}
@@ -298,7 +311,7 @@ export function FeedScreen() {
                   value={cravingInput}
                   onChange={(e) => setCravingInput(e.target.value)}
                   placeholder="e.g., something spicy, comfort food, sushi..."
-                  className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-dark dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-accent"
+                  className="w-full px-4 py-3 glass rounded-xl text-dark dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-accent/50"
                   rows={3}
                 />
 
@@ -310,7 +323,7 @@ export function FeedScreen() {
                       <button
                         key={tag}
                         onClick={() => handleTagClick(tag)}
-                        className="text-xs px-3 py-2 bg-gray-100 dark:bg-gray-700 text-dark dark:text-gray-100 rounded-full hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors font-medium"
+                        className="text-xs px-3 py-2 glass-sm text-dark dark:text-gray-100 rounded-full hover:opacity-80 transition-opacity font-medium active:scale-95"
                       >
                         {tag}
                       </button>
@@ -322,7 +335,7 @@ export function FeedScreen() {
                 <button
                   onClick={handleCravingSubmit}
                   disabled={!cravingInput.trim()}
-                  className="w-full py-3 bg-accent text-white font-semibold rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed active:scale-95 transition-transform text-sm"
+                  className="w-full py-3 bg-accent text-white font-semibold rounded-full hover:opacity-90 transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed active:scale-95 shadow-accent-glow text-sm"
                 >
                   Find food ✨
                 </button>

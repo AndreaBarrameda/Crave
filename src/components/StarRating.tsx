@@ -16,7 +16,12 @@ export function StarRating({ value, onChange, readonly = false, size = 'md' }: S
           type="button"
           disabled={readonly}
           onClick={() => onChange?.(star)}
-          className={`${sizes[size]} transition-transform ${!readonly ? 'hover:scale-110 cursor-pointer active:scale-95' : 'cursor-default'}`}
+          className={`${sizes[size]} transition-all duration-150 ${
+            !readonly
+              ? 'hover:scale-125 hover:drop-shadow-sm cursor-pointer active:scale-95'
+              : 'cursor-default'
+          }`}
+          style={{ transitionDelay: `${(star - 1) * 30}ms` }}
         >
           {star <= value ? '⭐' : '☆'}
         </button>

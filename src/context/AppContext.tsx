@@ -43,6 +43,14 @@ function getInitialState(): AppState {
     chatHistory: [],
     darkMode,
     swipeSession: { likedTraits: {}, passedTraits: {} },
+    // Social dining
+    diningMode: null,
+    soloDinerProfile: null,
+    availableDiners: [],
+    matchRequests: [],
+    seenDinerIds: new Set<string>(),
+    selectedDiningRestaurantId: null,
+    selectedDiningTime: null,
   }
 }
 

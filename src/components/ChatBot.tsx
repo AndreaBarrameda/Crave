@@ -198,7 +198,7 @@ export function ChatBot() {
         initial={{ scale: 0 }}
         animate={{ scale: 1 }}
         onClick={() => dispatch({ type: 'SET_CHATBOT_OPEN', payload: !state.chatbotOpen })}
-        className="fixed bottom-24 right-6 w-14 h-14 rounded-full bg-accent text-white shadow-lg hover:bg-accent/90 transition-colors flex items-center justify-center z-40"
+        className="fixed bottom-24 right-6 w-14 h-14 rounded-full bg-accent text-white shadow-accent-glow hover:shadow-accent-glow-lg hover:scale-105 active:scale-95 transition-all duration-200 flex items-center justify-center z-40"
       >
         <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
           <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" />
@@ -224,11 +224,11 @@ export function ChatBot() {
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: '100%', opacity: 0 }}
               transition={{ type: 'spring', damping: 35, stiffness: 300 }}
-              className="fixed bottom-0 left-0 right-0 z-50 max-h-[75vh] rounded-t-3xl bg-cream dark:bg-gray-900 flex flex-col"
+              className="fixed bottom-0 left-0 right-0 z-50 max-h-[75vh] rounded-t-3xl glass-strong overflow-hidden flex flex-col"
             >
               {/* Header */}
-              <div className="sticky top-0 bg-cream dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 px-6 py-4 flex items-center justify-between rounded-t-3xl">
-                <h3 className="font-semibold text-dark dark:text-gray-100">Crave Chat</h3>
+              <div className="sticky top-0 bg-white/50 dark:bg-gray-900/50 backdrop-blur-sm border-b border-white/30 dark:border-gray-700/50 px-6 py-4 flex items-center justify-between rounded-t-3xl">
+                <h3 className="font-semibold tracking-tight text-dark dark:text-gray-100">Crave Chat</h3>
                 <button
                   onClick={() => dispatch({ type: 'SET_CHATBOT_OPEN', payload: false })}
                   className="text-gray-500 dark:text-gray-400 hover:text-dark dark:hover:text-gray-200 transition-colors"
@@ -265,10 +265,10 @@ export function ChatBot() {
                       >
                         <div>
                           <div
-                            className={`max-w-xs px-4 py-3 rounded-2xl ${
+                            className={`max-w-xs px-4 py-3 rounded-2xl text-sm leading-relaxed ${
                               msg.role === 'user'
-                                ? 'bg-accent text-white rounded-br-none'
-                                : 'bg-white dark:bg-gray-800 text-dark dark:text-gray-100 border border-gray-200 dark:border-gray-700 rounded-bl-none'
+                                ? 'bg-accent text-white rounded-br-none shadow-sm'
+                                : 'glass-sm text-dark dark:text-gray-100 rounded-bl-none'
                             }`}
                           >
                             <p className="text-sm leading-relaxed">{msg.content}</p>
@@ -301,7 +301,7 @@ export function ChatBot() {
 
               {/* Input */}
               {!apiKeyMissing && (
-                <div className="border-t border-gray-200 dark:border-gray-700 bg-cream dark:bg-gray-900 px-4 py-4 rounded-b-3xl">
+                <div className="border-t border-white/30 dark:border-gray-700/50 bg-white/40 dark:bg-gray-900/40 backdrop-blur-sm px-4 py-4">
                   <div className="flex gap-2 items-end">
                     <textarea
                       ref={inputRef}
@@ -315,7 +315,7 @@ export function ChatBot() {
                       }}
                       placeholder="Ask me anything..."
                       disabled={isStreaming}
-                      className="flex-1 resize-none rounded-2xl border border-gray-200 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent/50 disabled:bg-gray-50 dark:disabled:bg-gray-700 disabled:opacity-60 max-h-20"
+                      className="flex-1 resize-none rounded-2xl glass-sm dark:bg-gray-800/60 dark:border-gray-700 dark:text-gray-100 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent/50 disabled:opacity-60 max-h-20"
                       rows={1}
                     />
                     <button

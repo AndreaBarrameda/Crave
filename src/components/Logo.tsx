@@ -48,8 +48,8 @@ export function Logo({ variant = 'icon', size = 'md', light = false }: LogoProps
   return (
     <div className="flex items-center gap-2">
       {spoonForkSVG}
-      <span className={`font-bold ${textSizeClass}`}>
-        <span className="text-accent">Crave</span>
+      <span className={`font-bold tracking-tight ${textSizeClass}`}>
+        <span className="text-gradient-accent">Crave</span>
       </span>
     </div>
   )

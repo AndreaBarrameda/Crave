@@ -48,7 +48,7 @@
  */
 
 import { describe, it, expect } from 'vitest'
-import { FlavorVector, TasteNote, TextureNote, FlavorProfile } from '../../types'
+import { FlavorVector } from '../../types'
 
 /**
  * EXAMPLE 1: Basic Mood-Based Craving
@@ -246,6 +246,7 @@ describe('Craving: "just something good" (VAGUE)', () => {
  * ============================================================
  */
 describe('Craving via AI Chat (Conversational)', () => {
+  // @ts-ignore - declared for documentation purposes
   const conversationHistory = [
     {
       role: 'user' as const,
